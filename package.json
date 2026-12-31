@@ -39,7 +39,10 @@
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
-    "deploy": "npm run build && firebase deploy"
+    "deploy": "npm run build && firebase deploy",
+    "postinstall": "node scripts/patch-domutils.cjs",
+    "security:domutils:check": "node scripts/patch-domutils.cjs --check",
+    "prebuild": "npm run security:domutils:check"
   },
   "eslintConfig": {
     "extends": [
